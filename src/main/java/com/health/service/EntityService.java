@@ -20,6 +20,7 @@ public class EntityService {
         return list;
     }
 
+    // 从实体仓库中查询指定类型的实体列表
     public List<Entity> getEntity(String type ) {
         List<Entity> list;
         list = entityRepository.findByType(type);

@@ -20,7 +20,7 @@ public class RelationService {
                 e1.name AS sourceName,
                 er.target_id AS targetId,
                 e2.name AS targetName,
-                er.relType AS relType,
+                        er.rel_type AS rel_type,
                 er.description AS description
             FROM entity_relation er
             JOIN `entity` e1 ON er.source_id = e1.id
@@ -34,7 +34,7 @@ public class RelationService {
             dto.setSourceName(rs.getString("sourceName"));
             dto.setTargetId(rs.getInt("targetId"));
             dto.setTargetName(rs.getString("targetName"));
-            dto.setRelType(rs.getString("relType"));
+            dto.setRelType(rs.getString("rel_type"));
             dto.setDescription(rs.getString("description"));
             return dto;
         });

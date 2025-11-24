@@ -8,11 +8,7 @@ import org.jsoup.select.Elements;
 import org.springframework.stereotype.Component;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 @Slf4j
 @Component
@@ -28,7 +24,6 @@ public class HealthCrawler {
     public List<Map<String, String>> crawlDxyColdData() {
         List<Map<String, String>> dataList = new ArrayList<>();
         log.info("开始爬取寻医问药网疾病数据...");
-
         try {
             // 1. 第一步：获取问题列表页的问题和链接
             List<Map<String, String>> questionUrlList = getQuestionUrlList("https://club.xywy.com/juhe");
@@ -86,7 +81,7 @@ public class HealthCrawler {
                 questionUrlList.add(map);
             }
             questionCount++;
-            if (questionCount >= 10) {
+            if (questionCount >= 20) {
                 break;
             }
         }
@@ -252,7 +247,6 @@ public class HealthCrawler {
 
             // 无有效P标签时返回提示
             return "无相关文本内容";
-
         } catch (Exception e) {
             log.error("解析标签页 {} 的第一个P标签异常", tagPageUrl, e);
             return "标签内容提取失败";

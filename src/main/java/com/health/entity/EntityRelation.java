@@ -7,8 +7,8 @@ import org.springframework.data.annotation.Id;
 public class EntityRelation {
     @Id
     private Integer id;
-    private Integer source_id;
-    private Integer target_id;
+    private Integer sourceId;
+    private Integer targetId;
     private String relType;
     private String description;
 }
