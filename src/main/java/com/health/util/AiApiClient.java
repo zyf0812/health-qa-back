@@ -22,7 +22,7 @@ public class AiApiClient {
     private static final int MIN_LENGTH = 100;
     private static final int MAX_LENGTH = 500;
     private static final String NON_HEALTH_PROMPT = "该问题不属于健康咨询范围，请更换问题";
-    // 保留原有健康关键词（不新增）
+    // 保留原有健康关键词
     private static final List<String> HEALTH_KEYWORDS = Arrays.asList(
             "健康", "养生", "饮食", "作息", "运动", "锻炼",
             "疾病", "不适", "体检", "营养",
@@ -93,12 +93,12 @@ public class AiApiClient {
             return getDefaultAnswer();
         }
 
-        // 第一步：严格排除包含非健康关键词的问题（优先级最高）
+        // 第一步：严格排除包含非健康关键词的问题
         if (containsNonHealthKeyword(question)) {
             return NON_HEALTH_PROMPT;
         }
 
-        // 第二步：调用AI进行语义判断（核心优化：让AI判定是否为健康问题）
+        // 第二步：调用AI进行语义判断
         if (!isHealthRelatedByAi(question)) {
             return NON_HEALTH_PROMPT;
         }
@@ -108,7 +108,7 @@ public class AiApiClient {
         return sendRequest(requestBody);
     }
 
-    /**
+    /*
      * 检测是否包含非健康关键词（严格排除）
      */
     private boolean containsNonHealthKeyword(String question) {
@@ -117,8 +117,8 @@ public class AiApiClient {
                 .anyMatch(keyword -> lowerQuestion.contains(keyword.toLowerCase()));
     }
 
-    /**
-     * 核心优化：让AI判定问题是否为健康相关（解决"无健康词但实际是健康问题"的场景）
+    /*
+     * 让AI判定问题是否为健康相关（解决"无健康词但实际是健康问题"的场景）
      * 仅发送判断请求，不生成详细回答，效率高
      */
     private boolean isHealthRelatedByAi(String question) {
@@ -161,7 +161,7 @@ public class AiApiClient {
                     JSONArray choices = result.getJSONArray("choices");
                     if (choices != null && !choices.isEmpty()) {
                         String aiJudge = choices.getJSONObject(0).getJSONObject("message").getString("content").trim();
-                        return "是".equals(aiJudge); // 仅当AI明确返回"是"才视为健康问题
+                        return "是".equals(aiJudge); // 返回结果为"是"则判定为健康问题
                     }
                 }
             }
@@ -169,11 +169,11 @@ public class AiApiClient {
             System.err.println("健康问题AI判定异常：" + e.getMessage());
         }
 
-        // 异常情况下默认判定为非健康问题（保证严谨性）
+        // 异常情况下默认判定为非健康问题
         return false;
     }
 
-    // 保持原有提示词不变（仅修改占位符格式，内容完全一致）
+    // 生成提示语
     private String buildPrompt(String question) {
         return String.format(
                 "你是专业健康顾问，针对问题【%s】提供健康建议，严格遵守以下要求：1. 必须用连贯段落输出，绝对禁止分条、序号、项目符号；2. 先简要说明症状常见原因，再给出具体可操作的缓解方法（含饮食、生活习惯，可补充1-2个即时缓解技巧）；3. 语言通俗，避免专业术语，建议具体不笼统；4. 明确说明需就医的具体场景（如伴随症状、持续时间）；5. 字数控制在180-220字，结尾自然衔接就医提示，不仓促截断。",
@@ -327,7 +327,6 @@ public class AiApiClient {
     private boolean isEffectiveAnswer(String answer) {
         return StringUtils.hasText(answer)
                 && !answer.equals(getDefaultAnswer())
-                && !answer.equals(NON_HEALTH_PROMPT)
                 && answer.length() >= MIN_LENGTH;
     }
 }
