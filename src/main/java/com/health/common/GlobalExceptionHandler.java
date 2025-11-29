@@ -21,7 +21,7 @@ public class GlobalExceptionHandler {
         return Result.fail("IO操作异常：" + e.getMessage());
     }
 
-    // 处理所有未捕获的异常（兜底）
+    // 处理所有未捕获的异常
     @ExceptionHandler(Exception.class)
     public Result<Void> handleException(Exception e) {
         e.printStackTrace();

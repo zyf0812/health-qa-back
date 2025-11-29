@@ -3,6 +3,8 @@ package com.health.util;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.RepeatedTest;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
 import java.util.HashSet;
 import java.util.Set;
@@ -13,7 +15,11 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 /**
  * 验证码生成工具测试类
  */
+@SpringBootTest
 class VerificationCodeTest {
+
+    @Autowired
+    private VerificationCode verificationCode;
 
     /**
      * 测试生成的验证码长度是否为6位

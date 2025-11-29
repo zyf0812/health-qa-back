@@ -52,6 +52,7 @@ public class AiApiClient {
     @Value("${spark.ai.max-tokens}")
     private int maxTokens;
 
+    // 创建一个 OkHttpClient
     private OkHttpClient createUnsafeOkHttpClient() {
         try {
             TrustManager[] trustAllCerts = new TrustManager[]{
@@ -93,12 +94,12 @@ public class AiApiClient {
             return getDefaultAnswer();
         }
 
-        // 第一步：严格排除包含非健康关键词的问题
+        // 严格排除包含非健康关键词的问题
         if (containsNonHealthKeyword(question)) {
             return NON_HEALTH_PROMPT;
         }
 
-        // 第二步：调用AI进行语义判断
+        // 调用AI进行语义判断
         if (!isHealthRelatedByAi(question)) {
             return NON_HEALTH_PROMPT;
         }
@@ -108,7 +109,7 @@ public class AiApiClient {
         return sendRequest(requestBody);
     }
 
-    /*
+    /**
      * 检测是否包含非健康关键词（严格排除）
      */
     private boolean containsNonHealthKeyword(String question) {
@@ -117,8 +118,8 @@ public class AiApiClient {
                 .anyMatch(keyword -> lowerQuestion.contains(keyword.toLowerCase()));
     }
 
-    /*
-     * 让AI判定问题是否为健康相关（解决"无健康词但实际是健康问题"的场景）
+    /**
+     * AI判定问题是否为健康相关（解决"无健康词但实际是健康问题"的场景）
      * 仅发送判断请求，不生成详细回答，效率高
      */
     private boolean isHealthRelatedByAi(String question) {
@@ -181,6 +182,7 @@ public class AiApiClient {
         );
     }
 
+    // 构建请求体
     private JSONObject buildRequestBody(String prompt) {
         JSONObject requestBody = new JSONObject();
         requestBody.put("model", model);
@@ -199,6 +201,7 @@ public class AiApiClient {
         return requestBody;
     }
 
+    // 发送请求
     private String sendRequest(JSONObject requestBody) {
         try {
             Request request = new Request.Builder()
@@ -220,6 +223,7 @@ public class AiApiClient {
         }
     }
 
+    // 解析响应
     private String handleResponse(Response response, JSONObject requestBody) {
         try {
             String responseBody = response.body() != null ? response.body().string() : "";
@@ -241,6 +245,7 @@ public class AiApiClient {
         }
     }
 
+    // 去除列表项符号
     private String parseResponse(String responseBody) {
         try {
             JSONObject result = JSONObject.parseObject(responseBody);
@@ -267,6 +272,7 @@ public class AiApiClient {
         }
     }
 
+    // 去除列表项符号
     private String trimAnswer(String answer) {
         if (!StringUtils.hasText(answer)) {
             return null;
@@ -291,6 +297,7 @@ public class AiApiClient {
         }
     }
 
+    // 去除列表项符号
     private String removeBulletPoints(String answer) {
         if (!StringUtils.hasText(answer)) {
             return answer;
@@ -308,6 +315,7 @@ public class AiApiClient {
         return noBullet;
     }
 
+    // 寻找最后一个标点符号
     private int findLastPunctuation(String str) {
         char[] punctuations = {'.', '。', '!', '！', '?', '？', ';', '；', '，', ','};
         int lastIndex = -1;
@@ -320,6 +328,7 @@ public class AiApiClient {
         return lastIndex;
     }
 
+    // 获取默认答案
     private String getDefaultAnswer() {
         return "当前暂时无法获取健康建议，请稍后再试～ 若问题紧急，建议直接咨询专业医生。";
     }

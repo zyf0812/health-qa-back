@@ -29,7 +29,6 @@ public class FindBackController {
      */
     @GetMapping
     public Result<Boolean> checkUser(User user) {
-        log.info("用户信息：{}", user);
         boolean check = findBackService.checkUser(user);
         if (check) {
             return Result.success(true);

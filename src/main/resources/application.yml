@@ -13,7 +13,7 @@ spring:
       request-timeout: 30000
 
 server:
-  port: 8080
+  port: 8999
   servlet:
     context-path: /
 ai:

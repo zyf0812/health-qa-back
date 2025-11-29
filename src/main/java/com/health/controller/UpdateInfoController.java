@@ -26,7 +26,6 @@ public class UpdateInfoController {
      */
     @GetMapping
     public Result<Boolean> checkUser(User user) {
-        log.info("用户信息：{}", user);
         boolean check = updateInfoService.checkUser(user);
         if (check) {
             return Result.success(true);

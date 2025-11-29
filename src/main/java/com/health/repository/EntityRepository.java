@@ -1,22 +1,19 @@
 package com.health.repository;
 
 import com.health.entity.Entity;
-import org.springframework.data.repository.CrudRepository;
-import org.springframework.lang.NonNull;
+import org.jetbrains.annotations.NotNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.repository.PagingAndSortingRepository;
 import org.springframework.stereotype.Repository;
 
-import java.util.List;
-import java.util.Optional;
 
 @Repository
-public interface EntityRepository extends CrudRepository<Entity, Integer> {
-    //根据type查询实体并返回list
-    List<Entity> findByType(String type);
+public interface EntityRepository extends PagingAndSortingRepository<Entity, Long> {
 
-    //查询所有实体（继承 CrudRepository 的 findAll() 方法默认返回 Iterable，这里封装为 List）
-    @Override
-    @NonNull
-    List<Entity> findAll();
+    // 根据type分页查询实体，返回Page对象
+    Page<Entity> findByType(String type, Pageable pageable);
 
-    Optional<Entity> findByNameAndType(String name, String type);
+    // 查询所有实体（分页）
+    @NotNull Page<Entity> findAll(@NotNull Pageable pageable);
 }
