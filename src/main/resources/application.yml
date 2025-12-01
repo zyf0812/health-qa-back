@@ -23,19 +23,19 @@ ai:
 # 讯飞星火 Lite HTTP 接口配置（完全贴合官方文档）
 spark:
   ai:
-    endpoint: https://spark-api-open.xf-yun.com/v1/chat/completions  # 文档标准请求地址
-    model: lite  # 文档指定Lite版本模型名（必填，不可错）
-    api-password: gWHihzgyFSvaUVSXHMhy:oSLUMBAhpeYoYmJGbyLp  # 你提供的HTTP服务鉴权信息
-    temperature: 0.6  # 文档可选参数（0-2）
-    max-tokens: 300  # 文档可选参数（Lite最大4096，贴合需求）
-    stream: false  # 非流式请求（文档默认false，适合同步获取结果）
+    endpoint: https://spark-api-open.xf-yun.com/v1/chat/completions  # 标准请求地址
+    model: lite  # 指定Lite版本模型名
+    api-password: gWHihzgyFSvaUVSXHMhy:oSLUMBAhpeYoYmJGbyLp  # 账号密码
+    temperature: 0.6  # 关联模型温度
+    max-tokens: 300  # 最大生成字符数
+    stream: false  # 非流式请求
     timeout: 30000  # 超时时间
 
 
 logging:
   level:
-    com.health: debug
-    com.health.util.AiApiClient: info
+    com.health: debug # 日志级别
+    com.health.util.AiApiClient: debug
     okhttp3: warn
     org.springframework.jdbc: warn
   pattern:
