@@ -3,19 +3,23 @@ package com.health.controller;
 import com.health.common.Result;
 import com.health.service.LoginService;
 import com.health.util.VerificationCode;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Map;
 
+@Slf4j
 @RestController
-@RequestMapping("/api/log")
+@RequestMapping("/log")
 public class LoginController {
 
     @Autowired
     private LoginService loginService;
-    private String vCode; // 存储当前验证码（注意：单机版适用，集群需用缓存）
+    private String vCode; // 存储当前验证码
 
     /**
      * 获取文本验证码
@@ -29,15 +33,16 @@ public class LoginController {
     }
 
     /**
-     * 登录接口（GET方式，适配前端参数传递）
+     * 登录接口
      *
      * @param username 用户名
      * @param password 密码
      * @param code     验证码（前端传递的参数名）
      * @return 登录结果（true=成功，false=失败）
      */
-    @GetMapping("/login")
-    public Result<Boolean> login(String username, String password, String code) {
+    @PostMapping("/login")
+    public Result<Map<String, Object>> login(String username, String password, String code) {
+        log.info("用户名：{}，密码：{}，验证码：{}", username, password, code);
         // 1. 校验验证码是否为空
         if (code == null || code.trim().isEmpty()) {
             return Result.fail("请输入验证码");
@@ -49,10 +54,10 @@ public class LoginController {
             return Result.fail("验证码错误");
         }
 
-        // 3. 校验用户名和密码（委托给LoginService处理）
-        boolean loginSuccess = loginService.login(username, password);
-        if (loginSuccess) {
-            return Result.success(true);
+        // 3. 校验用户名和密码
+        Map<String, Object> map = loginService.login(username, password);
+        if (map != null) {
+            return Result.success(map);
         }
         return Result.fail("用户名或密码错误");
     }

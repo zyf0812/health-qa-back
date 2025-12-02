@@ -73,6 +73,30 @@
             <artifactId>fastjson</artifactId>
             <version>2.0.32</version>
         </dependency>
+        <!-- JWT工具类 -->
+        <dependency>
+            <groupId>io.jsonwebtoken</groupId>
+            <artifactId>jjwt</artifactId>
+            <version>0.9.1</version>
+        </dependency>
+        <!-- JAXB（Java API for XML Binding）用于处理XML数据，这里用于处理JWT的JSON数据 -->
+        <dependency>
+            <groupId>javax.xml.bind</groupId>
+            <artifactId>jaxb-api</artifactId>
+            <version>2.3.1</version>
+        </dependency>
+        <!-- JAXB实现（用于处理JAXB依赖） -->
+        <dependency>
+            <groupId>javax.activation</groupId>
+            <artifactId>activation</artifactId>
+            <version>1.1.1</version>
+        </dependency>
+        <!-- JAXB运行时实现（用于处理JAXB依赖） -->
+        <dependency>
+            <groupId>org.glassfish.jaxb</groupId>
+            <artifactId>jaxb-runtime</artifactId>
+            <version>2.3.3</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
