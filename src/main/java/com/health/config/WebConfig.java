@@ -1,6 +1,5 @@
 package com.health.config;
 
-import com.health.interceptor.DemoInterceptor;
 import com.health.interceptor.TokenInterceptor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
@@ -14,17 +13,12 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 public class WebConfig implements WebMvcConfigurer {
 
     @Autowired
-    private DemoInterceptor demoInterceptor;
-
-    @Autowired
     private TokenInterceptor tokenInterceptor;
 
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
-        registry.addInterceptor(demoInterceptor).addPathPatterns("/**");
 
         registry.addInterceptor(tokenInterceptor)
-                .addPathPatterns("/**") // 拦截所有请求
-                .excludePathPatterns("/login"); // 不拦截哪些请求
+                .addPathPatterns("/**");
     }
 }

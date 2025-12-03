@@ -20,7 +20,7 @@ public class TokenInterceptor implements HandlerInterceptor {
 
         //2. 判断是否是登录请求, 如果路径中不包含 /api, 说明是登录操作, 放行
         if (!requestURI.contains("/api")) {
-            log.info("登录请求, 放行");
+            log.info("非登录后请求, 放行");
             return true;
         }
 
