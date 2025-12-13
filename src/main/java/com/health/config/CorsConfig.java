@@ -12,8 +12,8 @@ public class CorsConfig {
     @Bean
     public CorsFilter corsFilter() {
         CorsConfiguration config = new CorsConfiguration();
-        // 允许前端地址（Vue默认端口8081）
-        config.addAllowedOrigin("http://localhost:8081");
+        // 允许前端地址（Vue默认端口8080）
+        config.addAllowedOrigin("http://localhost:8080");
         // 允许所有请求方法（GET、POST、PUT等）
         config.addAllowedMethod("*");
         // 允许所有请求头（如Content-Type）
