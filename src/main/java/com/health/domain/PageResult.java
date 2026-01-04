@@ -1,4 +1,4 @@
-package com.health.entity;
+package com.health.domain;
 
 import lombok.AllArgsConstructor;
 import lombok.NoArgsConstructor;

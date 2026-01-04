@@ -1,7 +1,5 @@
-package com.health.entity;
-import lombok.AllArgsConstructor;
+package com.health.domain;
 import lombok.Data;
-import lombok.NoArgsConstructor;
 import org.springframework.data.annotation.Id;
 
 @Data  // Lombok注解，简化代码

@@ -1,9 +1,8 @@
 package com.health.controller;
 
 import com.health.common.Result;
-import com.health.entity.Entity;
+import com.health.domain.Entity;
 import com.health.service.DetailService;
-import com.health.service.EntityService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;

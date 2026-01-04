@@ -1,6 +1,6 @@
 package com.health.service;
 
-import com.health.entity.QaPair;
+import com.health.domain.QaPair;
 import com.health.repository.QaRepository;
 import com.health.util.AiApiClient;
 import org.springframework.beans.factory.annotation.Autowired;

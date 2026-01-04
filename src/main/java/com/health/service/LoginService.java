@@ -1,6 +1,6 @@
 package com.health.service;
 
-import com.health.entity.User;
+import com.health.domain.User;
 import com.health.repository.LoginRepository;
 import com.health.util.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;

@@ -1,6 +1,6 @@
 package com.health.repository;
 
-import com.health.entity.Entity;
+import com.health.domain.Entity;
 import org.jetbrains.annotations.NotNull;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;

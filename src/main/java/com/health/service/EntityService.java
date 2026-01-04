@@ -1,7 +1,7 @@
 package com.health.service;
 
-import com.health.entity.Entity;
-import com.health.entity.PageResult;
+import com.health.domain.Entity;
+import com.health.domain.PageResult;
 import com.health.repository.EntityRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
