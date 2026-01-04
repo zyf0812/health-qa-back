@@ -81,7 +81,7 @@ public class HealthCrawler {
                 questionUrlList.add(map);
             }
             questionCount++;
-            if (questionCount >= 20) {
+            if (questionCount >= 2) {
                 break;
             }
         }

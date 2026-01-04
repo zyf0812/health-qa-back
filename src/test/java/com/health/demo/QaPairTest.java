@@ -1,8 +1,10 @@
 package com.health.demo;
 
-import com.health.entity.QaPair;
-import org.junit.jupiter.api.Test;  // JUnit 5 注解（关键）
-import static org.junit.jupiter.api.Assertions.*;  // 可选，用于断言
+import com.health.domain.QaPair;
+import org.junit.jupiter.api.Test;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 // 注意：JUnit 5 测试类不需要继承任何类
 public class QaPairTest {

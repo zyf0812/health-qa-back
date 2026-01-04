@@ -1,4 +1,4 @@
-package com.health.entity;
+package com.health.domain;
 
 import lombok.Data;
 import org.springframework.data.annotation.Id;

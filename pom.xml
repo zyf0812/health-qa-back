@@ -97,6 +97,20 @@
             <artifactId>jaxb-runtime</artifactId>
             <version>2.3.3</version>
         </dependency>
+
+        <!-- Apache Commons Lang3 工具包 -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-lang3</artifactId>
+            <version>3.14.0</version> <!-- 推荐使用最新稳定版 -->
+        </dependency>
+
+        <!-- HanLP：用于中文分词、词性标注、命名实体识别、语义角色标注、依存句法分析、文本分类、文本摘要、文本聚类、文本相似度计算等 -->
+        <dependency>
+            <groupId>com.hankcs</groupId>
+            <artifactId>hanlp</artifactId>
+            <version>portable-1.8.4</version>
+        </dependency>
     </dependencies>
     <build>
         <plugins>
