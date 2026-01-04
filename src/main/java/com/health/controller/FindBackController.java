@@ -1,7 +1,7 @@
 package com.health.controller;
 
 import com.health.common.Result;
-import com.health.entity.User;
+import com.health.domain.User;
 import com.health.service.FindBackService;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

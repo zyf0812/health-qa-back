@@ -1,6 +1,6 @@
 package com.health.repository;
 
-import com.health.entity.Entity;
+import com.health.domain.Entity;
 import org.springframework.data.repository.CrudRepository;
 import org.springframework.stereotype.Repository;
 

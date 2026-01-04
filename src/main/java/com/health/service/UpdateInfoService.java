@@ -1,6 +1,6 @@
 package com.health.service;
 
-import com.health.entity.User;
+import com.health.domain.User;
 import com.health.repository.UpdateInfoRepository;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Autowired;

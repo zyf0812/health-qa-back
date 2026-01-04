@@ -1,6 +1,6 @@
 package com.health.service;
 
-import com.health.entity.User;
+import com.health.domain.User;
 import com.health.repository.RegisterRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
